@@ -1,0 +1,30 @@
+{
+  "name": "hostel02_10",
+  "version": "1.0.0",
+  "description": "A comprehensive web application for managing university hostel operations, featuring student accommodation requests, payment processing, and administrative finance dashboards. Built with the MERN stack (MongoDB, Express.js, React, Node.js).",
+  "main": "index.js",
+  "scripts": {
+    "install": "cd backend && npm install && cd ../frontend && npm install",
+    "build": "cd frontend && npm run build",
+    "prod": "node backend/server.js",
+    "start": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd backend && npm start",
+    "client": "cd frontend && npm run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PuldithaShrihara/hostel_mgt_02-11.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/PuldithaShrihara/hostel_mgt_02-11/issues"
+  },
+  "homepage": "https://github.com/PuldithaShrihara/hostel_mgt_02-11#readme",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

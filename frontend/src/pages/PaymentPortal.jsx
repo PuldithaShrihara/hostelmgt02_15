@@ -68,7 +68,7 @@ function PaymentPortal() {
                 }
             };
 
-            await axios.post('http://localhost:5000/api/payments', data, config);
+            await axios.post('/api/payments', data, config);
             alert('Payment Submitted Successfully!');
             setStep(1); // Reset or redirect
         } catch (error) {
@@ -78,63 +78,130 @@ function PaymentPortal() {
     };
 
     return (
-        <div className="container mx-auto p-6">
-            <h1 className="text-3xl font-bold mb-6">Hostel Payment Portal</h1>
-
-            {step === 1 && (
-                <div className="bg-white p-6 rounded shadow-md max-w-lg mx-auto">
-                    <h2 className="text-xl mb-4">Step 1: Calculate Fee</h2>
-                    <div className="mb-4">
-                        <label className="block mb-2">Room Type</label>
-                        <select name="roomType" value={roomType} onChange={onChange} className="w-full border p-2 rounded">
-                            <option value="single">Single</option>
-                            <option value="double">Double</option>
-                            <option value="triple">Triple</option>
-                            <option value="four-person">Four Person</option>
-                        </select>
-                    </div>
-                    <div className="mb-4">
-                        <label className="block mb-2">Facility</label>
-                        <select name="facilityType" value={facilityType} onChange={onChange} className="w-full border p-2 rounded">
-                            <option value="Non-AC">Non-AC</option>
-                            <option value="AC">AC</option>
-                        </select>
-                    </div>
-                    <button onClick={handleCalculate} className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full">
-                        Calculate Fee
-                    </button>
+        <div className="min-h-screen bg-gray-50 pt-28 pb-12 px-6">
+            <div className="container mx-auto max-w-4xl">
+                <div className="text-center mb-12">
+                    <span className="text-brand-green font-bold tracking-wider uppercase text-sm">Secure Transactions</span>
+                    <h1 className="text-4xl font-bold text-brand-dark mt-2">Hostel Payment Portal</h1>
                 </div>
-            )}
 
-            {step === 2 && feeDetails && (
-                <div className="bg-white p-6 rounded shadow-md max-w-lg mx-auto">
-                    <h2 className="text-xl mb-4">Step 2: Submit Payment</h2>
-                    <div className="bg-gray-100 p-4 rounded mb-4">
-                        <p><strong>Base Fee:</strong> Rs. {feeDetails.base}</p>
-                        <p><strong>Facility Charge:</strong> Rs. {feeDetails.facility}</p>
-                        <p className="text-xl font-bold mt-2">Total Payable: Rs. {feeDetails.total}</p>
+                {step === 1 && (
+                    <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+                        <div className="bg-brand-dark p-6 text-white text-center">
+                            <h2 className="text-2xl font-bold">Step 1: Calculate Fee</h2>
+                            <p className="text-brand-light/80 text-sm mt-1">Select your accommodation preferences</p>
+                        </div>
+                        <div className="p-8 md:p-10 space-y-6">
+                            <div>
+                                <label className="block text-gray-700 font-bold mb-3 ml-1">Room Type</label>
+                                <select
+                                    name="roomType"
+                                    value={roomType}
+                                    onChange={onChange}
+                                    className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:outline-none focus:border-brand-green focus:ring-4 focus:ring-brand-green/10 transition duration-300 bg-gray-50 appearance-none cursor-pointer"
+                                >
+                                    <option value="single">Single Occupancy</option>
+                                    <option value="double">Double Occupancy</option>
+                                    <option value="triple">Triple Occupancy</option>
+                                    <option value="four-person">Four Person Sharing</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label className="block text-gray-700 font-bold mb-3 ml-1">Facility Type</label>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <button
+                                        type="button"
+                                        onClick={() => onChange({ target: { name: 'facilityType', value: 'Non-AC' } })}
+                                        className={`py-4 rounded-xl font-bold border transition duration-300 ${facilityType === 'Non-AC' ? 'bg-brand-green text-white border-brand-green shadow-lg shadow-brand-green/20' : 'bg-white text-gray-600 border-gray-200 hover:border-brand-green/50'}`}
+                                    >
+                                        Non-AC
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => onChange({ target: { name: 'facilityType', value: 'AC' } })}
+                                        className={`py-4 rounded-xl font-bold border transition duration-300 ${facilityType === 'AC' ? 'bg-brand-green text-white border-brand-green shadow-lg shadow-brand-green/20' : 'bg-white text-gray-600 border-gray-200 hover:border-brand-green/50'}`}
+                                    >
+                                        AC
+                                    </button>
+                                </div>
+                            </div>
+                            <button
+                                onClick={handleCalculate}
+                                className="w-full bg-brand-dark text-white py-4 rounded-xl font-bold hover:bg-brand-green transition duration-300 shadow-lg mt-4"
+                            >
+                                Calculate Fee
+                            </button>
+                        </div>
                     </div>
+                )}
 
-                    <form onSubmit={onSubmit}>
-                        <div className="mb-4">
-                            <label className="block mb-2">Upload Payment Proof (Image/PDF)</label>
-                            <input type="file" name="proof" onChange={onChange} className="w-full" required />
-                        </div>
-                        <div className="mb-4">
-                            <label className="block mb-2">Transaction Reference (Optional)</label>
-                            <input type="text" name="transactionReference" value={transactionReference} onChange={onChange} className="w-full border p-2 rounded" placeholder="Bank Ref No." />
-                        </div>
-                        <div className="flex gap-4">
-                            <button type="button" onClick={() => setStep(1)} className="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600 w-1/2">
-                                Back
+                {step === 2 && feeDetails && (
+                    <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden animation-fade-in">
+                        <div className="bg-brand-dark p-6 text-white text-center relative">
+                            <button
+                                onClick={() => setStep(1)}
+                                className="absolute left-6 top-1/2 transform -translate-y-1/2 text-white/70 hover:text-white transition"
+                            >
+                                ← Back
                             </button>
-                            <button type="submit" className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 w-1/2">
-                                Submit Payment
-                            </button>
+                            <h2 className="text-2xl font-bold">Step 2: Submit Payment</h2>
                         </div>
-                    </form>
-                </div>
-            )}
+
+                        <div className="p-8 md:p-10">
+                            <div className="bg-brand-light/50 p-6 rounded-2xl border border-brand-green/10 mb-8">
+                                <div className="flex justify-between items-center mb-2">
+                                    <span className="text-gray-600">Base Fee</span>
+                                    <span className="font-bold text-gray-800">Rs. {feeDetails.base.toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between items-center mb-4 pb-4 border-b border-gray-200">
+                                    <span className="text-gray-600">Facility Charge</span>
+                                    <span className="font-bold text-gray-800">Rs. {feeDetails.facility.toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between items-center">
+                                    <span className="text-xl font-bold text-brand-dark">Total Payable</span>
+                                    <span className="text-2xl font-bold text-brand-green">Rs. {feeDetails.total.toLocaleString()}</span>
+                                </div>
+                            </div>
+
+                            <form onSubmit={onSubmit} className="space-y-6">
+                                <div>
+                                    <label className="block text-gray-700 font-bold mb-3 ml-1">Upload Payment Proof</label>
+                                    <div className="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-brand-green transition duration-300 bg-gray-50 group cursor-pointer relative">
+                                        <input
+                                            type="file"
+                                            name="proof"
+                                            onChange={onChange}
+                                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                                            required
+                                        />
+                                        <div className="text-gray-500 group-hover:text-brand-green transition">
+                                            <p className="font-bold">Click to upload image or PDF</p>
+                                            {formData.proof && <p className="text-sm mt-2 text-brand-green">{formData.proof.name}</p>}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label className="block text-gray-700 font-bold mb-3 ml-1">Transaction Reference (Optional)</label>
+                                    <input
+                                        type="text"
+                                        name="transactionReference"
+                                        value={transactionReference}
+                                        onChange={onChange}
+                                        className="w-full px-5 py-4 border border-gray-200 rounded-xl focus:outline-none focus:border-brand-green focus:ring-4 focus:ring-brand-green/10 transition duration-300 bg-gray-50"
+                                        placeholder="Enter Bank Reference No."
+                                    />
+                                </div>
+                                <button
+                                    type="submit"
+                                    className="w-full bg-brand-green text-white py-4 rounded-xl font-bold hover:bg-brand-dark transition duration-300 shadow-lg shadow-brand-green/20"
+                                >
+                                    Confirm & Submit Payment
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                )}
+            </div>
         </div>
     );
 }
